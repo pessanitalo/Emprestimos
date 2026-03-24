@@ -1,0 +1,7 @@
+<Solution>
+  <Project Path="Emprestimos.Api.Domain/Emprestimos.Domain.csproj" Id="777564ea-3468-47d6-bcd4-504f9db2ab5a" />
+  <Project Path="Emprestimos.Api/Emprestimos.Api.csproj" Id="ec1279ca-ace6-4f4f-8f65-f937fc5da0cf" />
+  <Project Path="Emprestimos.Application/Emprestimos.Application.csproj" Id="455f269c-1607-4906-86fe-e508af0622e2" />
+  <Project Path="Emprestimos.Infrastructure/Emprestimos.Infrastructure.csproj" Id="97b2da37-7d8a-49d1-93b1-dea596205694" />
+  <Project Path="Emprestimos.Tests/Emprestimos.Tests.csproj" Id="c343f9a6-5406-4521-bc85-75be3c049955" />
+</Solution>

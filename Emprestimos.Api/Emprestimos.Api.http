@@ -1,0 +1,6 @@
+@Emprestimos.Api_HostAddress = http://localhost:5274
+
+GET {{Emprestimos.Api_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
