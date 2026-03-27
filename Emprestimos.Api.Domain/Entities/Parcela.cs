@@ -1,4 +1,5 @@
 ﻿using Emprestimos.Domain.Validation;
+using Emprestimos.Domain.ValueObjects;
 
 namespace Emprestimos.Domain.Entities
 {
@@ -7,7 +8,7 @@ namespace Emprestimos.Domain.Entities
         public int ParcelaId { get; set; }
         public int NumeroParcela { get; set; }
         public decimal ValorDaParcela { get; set; }
-        public DateTime DataDePagamento { get; set; }
+        public DataPagamentoEmprestimo DataDePagamento { get; set; }
 
         // mapeamento
         public int EmprestimoId { get; set; }
@@ -19,14 +20,13 @@ namespace Emprestimos.Domain.Entities
         {
             NumeroParcela = numeroParcela;
             ValorDaParcela = valorParcela;
-            DataDePagamento = dataPagamento;
-            ValidateDomain(numeroParcela, valorParcela, dataPagamento);
+            DataDePagamento = new DataPagamentoEmprestimo(dataPagamento);
+            ValidateDomain(numeroParcela, valorParcela);
         }
 
         public Parcela() { }
 
-
-        private void ValidateDomain(int numeroParcela, decimal valorParcela, DateTime dataPagamento)
+        private void ValidateDomain(int numeroParcela, decimal valorParcela)
         {
             var errors = new List<string>();
 
@@ -34,10 +34,7 @@ namespace Emprestimos.Domain.Entities
                 errors.Add("O numero de parcelas deve ser maior que zero.");
 
             if (valorParcela <= 0)
-                errors.Add("O valor da parcela deve ser maior que zero.");
-
-            if (dataPagamento.Date <= DateTime.Now.Date)
-                errors.Add("A data de pagamento não pode ser menor que a data atual.");
+                errors.Add("O valor da parcela deve ser maior que zero."); //ok
 
             // Lança todos os erros de uma vez
             if (errors.Any())
@@ -45,7 +42,6 @@ namespace Emprestimos.Domain.Entities
 
             NumeroParcela = numeroParcela;
             ValorDaParcela = valorParcela;
-            DataDePagamento = dataPagamento;
         }
     }
 }

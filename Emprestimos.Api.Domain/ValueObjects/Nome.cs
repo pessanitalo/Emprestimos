@@ -4,15 +4,15 @@ namespace Emprestimos.Domain.ValueObjects
 {
     public class Nome
     {
-        public string nome { get; set; }
+        public string Valor { get; set; }
 
-        public Nome(string palavra)
+        public Nome(string valor)
         {
-            DomainExceptionValidation.When(string.IsNullOrEmpty(palavra),
+            DomainExceptionValidation.When(string.IsNullOrEmpty(valor),
                 "O nome do cliente é obrigatório.");
-            DomainExceptionValidation.When(palavra.Length < 3,
+            DomainExceptionValidation.When(valor.Length < 3,
                 "O nome do cliente precisa ter no minimo tres caracteres.");
-            nome = palavra;
+            Valor = valor;
         }
     }
 }

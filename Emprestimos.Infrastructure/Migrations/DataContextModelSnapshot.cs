@@ -32,24 +32,19 @@ namespace Emprestimos.Infrastructure.Migrations
 
                     b.Property<string>("Cpf")
                         .IsRequired()
-                        .HasMaxLength(50)
                         .HasColumnType("varchar(11)");
 
-                    b.Property<int?>("Idade")
-                        .IsRequired()
+                    b.Property<int>("Idade")
                         .HasColumnType("int");
 
                     b.Property<string>("Nome")
                         .IsRequired()
-                        .HasMaxLength(50)
                         .HasColumnType("varchar(50)");
 
                     b.Property<decimal>("SaldoAtual")
-                        .HasMaxLength(1)
                         .HasColumnType("decimal(18,2)");
 
                     b.Property<double>("Score")
-                        .HasMaxLength(1)
                         .HasColumnType("float");
 
                     b.HasKey("ClienteId");
@@ -74,21 +69,16 @@ namespace Emprestimos.Infrastructure.Migrations
                     b.Property<DateTime>("DataAquisicaoEmprestimo")
                         .HasColumnType("date");
 
-                    b.Property<int?>("QuantidadeParcelas")
-                        .IsRequired()
+                    b.Property<int>("QuantidadeParcelas")
                         .HasColumnType("int");
 
                     b.Property<decimal>("ValorDaParcela")
-                        .HasMaxLength(1)
                         .HasColumnType("decimal(18,2)");
 
-                    b.Property<decimal?>("ValorEmprestimo")
-                        .IsRequired()
-                        .HasMaxLength(1)
+                    b.Property<decimal>("ValorEmprestimo")
                         .HasColumnType("decimal(18,2)");
 
                     b.Property<decimal>("ValorTotal")
-                        .HasMaxLength(1)
                         .HasColumnType("decimal(18,2)");
 
                     b.HasKey("EmprestimoId");

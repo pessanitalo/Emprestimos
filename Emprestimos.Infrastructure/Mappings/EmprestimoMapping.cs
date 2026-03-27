@@ -1,4 +1,5 @@
 ﻿using Emprestimos.Domain.Entities;
+using Emprestimos.Domain.ValueObjects;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
@@ -16,27 +17,39 @@ namespace Emprestimos.Infrastructure.Mappings
                 .UseIdentityColumn();
 
             builder.Property(c => c.ValorEmprestimo)
-                .IsRequired()
-                .HasMaxLength(1)
+                    .HasConversion(
+                    valorEmprestimo => valorEmprestimo.Valor,
+                    valorEmprestimo => new ValorEmprestimo(valorEmprestimo)
+                )
                 .HasColumnType("decimal(18,2)");
 
             builder.Property(c => c.QuantidadeParcelas)
-                .IsRequired()
+                    .HasConversion(
+                    quantidadeParcela => quantidadeParcela.Parcela,
+                    quantidadeParcela => new QuantidadeParcelas(quantidadeParcela)
+                )
                 .HasColumnType("int");
 
             builder.Property(c => c.ValorDaParcela)
-              .IsRequired()
-              .HasMaxLength(1)
+                 .HasConversion(
+                    valorParcela => valorParcela.Parcela,
+                    valorParcela => new ValorParcela(valorParcela)
+                )
               .HasColumnType("decimal(18,2)");
 
             builder.Property(c => c.ValorTotal)
-             .IsRequired()
-             .HasMaxLength(1)
+                .HasConversion(
+                    valorTotal => valorTotal.ValorTotal,
+                    valorTotal => new ValorTotalEmprestimo(valorTotal)
+                )
              .HasColumnType("decimal(18,2)");
 
-            builder.Property(c => c.DataAquisicaoEmprestimo)
-                .IsRequired()
-                .HasColumnType("date");
+            builder.Property(e => e.DataAquisicaoEmprestimo)
+           .HasConversion(
+               data => data.Data,
+               valor => new DataAquisicaoEmprestimo(valor)
+           )
+           .HasColumnType("date");
 
             builder.Property(c => c.Ativo)
                .IsRequired()

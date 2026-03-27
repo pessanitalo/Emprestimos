@@ -3,6 +3,7 @@ using Emprestimos.Domain.Common;
 using Emprestimos.Domain.Entities;
 using Emprestimos.Domain.Interfaces.Repositories;
 using Emprestimos.Domain.Validation;
+using Emprestimos.Domain.ValueObjects;
 
 namespace Emprestimos.Application.UseCases.Implementations.BoletoUseCase
 {
@@ -32,7 +33,7 @@ namespace Emprestimos.Application.UseCases.Implementations.BoletoUseCase
                         NumeroParcela = numeroParcela + i,
                         EmprestimoId = emprestimoId,
                         ValorDaParcela = valorDaParcela,
-                        DataDePagamento = dataVencimentoParcela.AddDays(30)
+                        DataDePagamento = new DataPagamentoEmprestimo(dataVencimentoParcela.AddDays(30))
                     };
 
                     parcelas.Add(parcela);

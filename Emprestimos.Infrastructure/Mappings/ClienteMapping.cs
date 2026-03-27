@@ -1,4 +1,5 @@
 ﻿using Emprestimos.Domain.Entities;
+using Emprestimos.Domain.ValueObjects;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
@@ -16,29 +17,41 @@ namespace Emprestimos.Infrastructure.Mappings
                 .UseIdentityColumn();
 
             builder.Property(c => c.Nome)
-              .IsRequired()
-              .HasMaxLength(50)
-              .HasColumnType("varchar(50)");
+             .HasConversion(
+                 nome => nome.Valor,
+                 valor => new Nome(valor)
+             )
+             .HasColumnType("varchar(50)")
+             .IsRequired();
 
             builder.Property(c => c.Idade)
-              .IsRequired()
-              .HasColumnType("int");
-
+                .HasConversion(
+                    idade => idade.Valor,
+                    valor => new Idade(valor)
+                )
+                .HasColumnType("int")
+                .IsRequired();
 
             builder.Property(c => c.Cpf)
-              .IsRequired()
-              .HasMaxLength(50)
-              .HasColumnType("varchar(11)");
+             .HasConversion(
+                 cpf => cpf.Numero,
+                 valor => new Cpf(valor)
+             )
+             .HasColumnType("varchar(11)");
 
             builder.Property(c => c.Score)
-              .IsRequired()
-              .HasMaxLength(1)
-              .HasColumnType("float");
+             .HasConversion(
+                 score => score.Valor,
+                 valor => new Score(valor)
+             )
+             .HasColumnType("float");
 
             builder.Property(c => c.SaldoAtual)
-           .IsRequired()
-           .HasMaxLength(1)
-           .HasColumnType("decimal(18,2)");
+                .HasConversion(
+                    saldo => saldo.Valor,
+                    valor => new Saldo(valor)
+                )
+                .HasColumnType("decimal(18,2)");
 
             builder.HasOne(c => c.Emprestimo)
             .WithOne(e => e.Cliente)

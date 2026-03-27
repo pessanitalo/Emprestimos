@@ -1,5 +1,4 @@
-﻿using AutoMapper;
-using Emprestimos.Application.DTOs;
+﻿using Emprestimos.Application.DTOs;
 using Emprestimos.Application.UseCases.Clientes;
 using Emprestimos.Application.UseCases.Emprestimos;
 using Microsoft.AspNetCore.Mvc;
@@ -10,19 +9,18 @@ namespace Emprestimos.Api.Controllers
     [ApiController]
     public class EmprestimoController : ControllerBase
     {
-        private readonly IMapper _mapper;
         private readonly ICreateEmprestimoUseCase _emprestimoService;
         private readonly IGetClienteByIdUseCase _getClienteByIdUseCase;
 
-        public EmprestimoController(IMapper mapper, ICreateEmprestimoUseCase emprestimoService, IGetClienteByIdUseCase getClienteByIdUseCase)
+        public EmprestimoController(ICreateEmprestimoUseCase emprestimoService,
+            IGetClienteByIdUseCase getClienteByIdUseCase)
         {
-            _mapper = mapper;
             _emprestimoService = emprestimoService;
             _getClienteByIdUseCase = getClienteByIdUseCase;
         }
 
         [HttpPost]
-        public async Task<IActionResult> Create(EmprestimoDTO dto,int id)
+        public async Task<IActionResult> Create(EmprestimoDTO dto, int id)
         {
 
             try

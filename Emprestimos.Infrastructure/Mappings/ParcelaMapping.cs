@@ -1,4 +1,5 @@
 ﻿using Emprestimos.Domain.Entities;
+using Emprestimos.Domain.ValueObjects;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
@@ -25,7 +26,10 @@ namespace Emprestimos.Infrastructure.Mappings
               .HasColumnType("decimal(18,2)");
 
             builder.Property(c => c.DataDePagamento)
-            .IsRequired()
+                 .HasConversion(
+                    dataPagamento => dataPagamento.DataPagamento,
+                    dataPagamento => new DataPagamentoEmprestimo(dataPagamento)
+                )
             .HasColumnType("date");
 
             // Relacionamento 1 x 1

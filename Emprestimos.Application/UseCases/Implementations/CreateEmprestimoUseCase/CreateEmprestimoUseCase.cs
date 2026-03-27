@@ -31,8 +31,6 @@ namespace Emprestimos.Application.UseCases.Implementations.CreateEmprestimoUseCa
         {
             try
             {
-                var emprestimo = new Emprestimo(dto.ValorEmprestimo, dto.QuantidadeParcelas, dto.DataAquisicaoEmprestimo);
-
                 var emprestimoIsTrue = await _getEmprestimoByIdUseCase.GetByIdAsync(id);
 
                 if (emprestimoIsTrue.Success && emprestimoIsTrue.Data.Ativo)
@@ -45,7 +43,7 @@ namespace Emprestimos.Application.UseCases.Implementations.CreateEmprestimoUseCa
                     return Result<Emprestimo>.Fail(clienteResult.Error);
 
                 // 3. Cria e salva o empréstimo
-                var newEmprestimo = CriarEmprestimo(dto, clienteResult.Data.ClienteId);
+                var newEmprestimo = Emprestimo.Criar(dto.ValorEmprestimo, dto.QuantidadeParcelas, clienteResult.Data.ClienteId);
                 var novoEmprestimo = await _emprestimoRepository.AddAsync(newEmprestimo);
 
                 // gera as parcelas
@@ -61,25 +59,6 @@ namespace Emprestimos.Application.UseCases.Implementations.CreateEmprestimoUseCa
             {
                 return Result<Emprestimo>.Fail(ex.Message);
             }
-        }
-
-        private Emprestimo CriarEmprestimo(EmprestimoDTO dto, int clienteId)
-        {
-            var emprestimo = new Emprestimo(dto.ValorEmprestimo, dto.QuantidadeParcelas, dto.DataAquisicaoEmprestimo);
-
-            emprestimo.ClienteId = clienteId;
-            emprestimo.DataAquisicaoEmprestimo = new DataAquisicaoEmprestimo(DateTime.Now);
-            emprestimo.Ativo = true;
-
-            // ← calcula os valores como decimal primeiro
-            var valorTotal = emprestimo.CalcularValorTotalComJuros(dto.ValorEmprestimo);
-            var valorParcela = emprestimo.CalcularValorParcela(valorTotal, dto.QuantidadeParcelas);
-
-            // ← depois cria os Value Objects
-            emprestimo.ValorTotal = new ValorTotalEmprestimo(valorTotal);
-            emprestimo.ValorDaParcela = new ValorParcela(valorParcela);
-
-            return emprestimo;
         }
     }
 }

@@ -1,5 +1,4 @@
-﻿using AutoMapper;
-using Emprestimos.Application.DTOs;
+﻿using Emprestimos.Application.DTOs;
 using Emprestimos.Application.UseCases.Clientes;
 using Microsoft.AspNetCore.Mvc;
 

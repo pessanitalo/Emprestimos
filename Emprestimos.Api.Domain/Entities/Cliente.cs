@@ -1,5 +1,4 @@
-﻿using Emprestimos.Domain.Validation;
-using Emprestimos.Domain.ValueObjects;
+﻿using Emprestimos.Domain.ValueObjects;
 using System.Text.Json.Serialization;
 
 namespace Emprestimos.Domain.Entities
@@ -16,6 +15,8 @@ namespace Emprestimos.Domain.Entities
         [JsonIgnore]
         public Emprestimo Emprestimo { get; set; }
 
+        protected Cliente() { }
+
         public Cliente(string nome, int idade, string cpf, double score, decimal saldoAtual)
         {
             Nome = new Nome(nome);
@@ -23,17 +24,6 @@ namespace Emprestimos.Domain.Entities
             Cpf = new Cpf(cpf);
             Score = new Score(score);
             SaldoAtual = new Saldo(saldoAtual);
-            ValidateDomain();
-        }
-
-        private void ValidateDomain()
-        {
-            var errors = new List<string>();
-
-            // Lança todos os erros de uma vez
-            if (errors.Any())
-                throw new DomainExceptionValidation(errors);
-
         }
     }
 }

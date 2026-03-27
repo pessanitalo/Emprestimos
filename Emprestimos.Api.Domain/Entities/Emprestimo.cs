@@ -1,6 +1,4 @@
-﻿
-using Emprestimos.Domain.Validation;
-using Emprestimos.Domain.ValueObjects;
+﻿using Emprestimos.Domain.ValueObjects;
 using System.Text.Json.Serialization;
 
 namespace Emprestimos.Domain.Entities
@@ -27,6 +25,24 @@ namespace Emprestimos.Domain.Entities
         public int ClienteId { get; set; }
         public Cliente Cliente { get; set; }
 
+        public static Emprestimo Criar(decimal valorEmprestimo, int quantidadeParcelas, int clienteId)
+        {
+            var emprestimo = new Emprestimo();
+
+            emprestimo.ClienteId = clienteId;
+            emprestimo.ValorEmprestimo = new ValorEmprestimo(valorEmprestimo);
+            emprestimo.QuantidadeParcelas = new QuantidadeParcelas(quantidadeParcelas);
+            emprestimo.DataAquisicaoEmprestimo = new DataAquisicaoEmprestimo(DateTime.Now);
+
+            // ← a entidade calcula seus próprios valores!
+            var valorTotal = valorEmprestimo + (valorEmprestimo * 0.39m);
+            emprestimo.ValorTotal = new ValorTotalEmprestimo(valorTotal);
+            emprestimo.ValorDaParcela = new ValorParcela(valorTotal / quantidadeParcelas);
+            emprestimo.Ativo = true;
+
+            return emprestimo;
+        }
+
         public Emprestimo() { }
 
         public Emprestimo(decimal valorEmprestimo, int quantidadeParcelas, DateTime dataAquisicaoEmprestimo)
@@ -34,17 +50,6 @@ namespace Emprestimos.Domain.Entities
             ValorEmprestimo = new ValorEmprestimo(valorEmprestimo);
             QuantidadeParcelas = new QuantidadeParcelas(quantidadeParcelas);
             DataAquisicaoEmprestimo = new DataAquisicaoEmprestimo(dataAquisicaoEmprestimo);
-            ValidateDomain();
-        }
-
-        private void ValidateDomain()
-        {
-            var errors = new List<string>();
-
-            // Lança todos os erros de uma vez
-            if (errors.Any())
-                throw new DomainExceptionValidation(errors);
-
         }
 
         public decimal CalcularValorTotalComJuros(decimal valorEmprestimo)
